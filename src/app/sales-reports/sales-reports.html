@@ -1,0 +1,702 @@
+<div class="sales-page">
+
+  <!-- HEADER -->
+  <div class="sales-header">
+
+    <div>
+
+      <h1>
+        Sales & Reports
+      </h1>
+
+      <p>
+        Track your delivered sales and business performance.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- SUMMARY CARDS -->
+  <div class="sales-cards">
+
+    <!-- TOTAL REVENUE -->
+    <div class="sales-card">
+
+      <div class="card-icon">
+        Rs
+      </div>
+
+      <div>
+
+        <span>
+          Total Revenue
+        </span>
+
+        <strong>
+          Rs. {{ formatCurrency(totalSales) }}
+        </strong>
+
+        <small>
+          All completed orders
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <!-- TOTAL SALES -->
+    <div class="sales-card">
+
+      <div class="card-icon">
+        ↗
+      </div>
+
+      <div>
+
+        <span>
+          Total Sales
+        </span>
+
+        <strong>
+          {{ totalOrders }}
+        </strong>
+
+        <small>
+          Completed orders
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <!-- UNITS SOLD -->
+    <div class="sales-card">
+
+      <div class="card-icon">
+        ⌁
+      </div>
+
+      <div>
+
+        <span>
+          Units Sold
+        </span>
+
+        <strong>
+          {{ totalUnitsSold }}
+        </strong>
+
+        <small>
+          Products delivered
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <!-- AVERAGE ORDER -->
+    <div class="sales-card">
+
+      <div class="card-icon">
+        ★
+      </div>
+
+      <div>
+
+        <span>
+          Average Order
+        </span>
+
+        <strong>
+          Rs. {{ formatCurrency(averageOrderValue) }}
+        </strong>
+
+        <small>
+          Per completed order
+        </small>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- MINI SUMMARY -->
+  <div class="report-grid">
+
+    <!-- TODAY -->
+    <div class="report-box">
+
+      <div class="report-title">
+
+        <div>
+
+          <h2>
+            Today's Sales
+          </h2>
+
+          <p>
+            Delivered sales today
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="today-sale-value">
+
+        Rs. {{ formatCurrency(todaySales) }}
+
+      </div>
+
+    </div>
+
+
+    <!-- SELECTED PERIOD -->
+    <div class="report-box">
+
+      <div class="report-title">
+
+        <div>
+
+          <h2>
+            Selected Period
+          </h2>
+
+          <p>
+            Delivered revenue
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="today-sale-value">
+
+        Rs. {{ formatCurrency(periodSales) }}
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- PERIOD BUTTONS -->
+ <div class="period-buttons">
+
+  <button
+    type="button"
+    [class.active-period]="selectedPeriod === '1'"
+    (click)="changePeriod('1')"
+  >
+    1 Day
+  </button>
+
+  <button
+    type="button"
+    [class.active-period]="selectedPeriod === '7'"
+    (click)="changePeriod('7')"
+  >
+    7 Days
+  </button>
+
+  <button
+    type="button"
+    [class.active-period]="selectedPeriod === '30'"
+    (click)="changePeriod('30')"
+  >
+    30 Days
+  </button>
+
+  <button
+    type="button"
+    [class.active-period]="selectedPeriod === 'all'"
+    (click)="changePeriod('all')"
+  >
+    All Time
+  </button>
+
+</div>
+
+
+  <!-- SALES GRAPH -->
+  <div class="report-box chart-box">
+
+    <div class="report-title">
+
+      <div>
+
+        <h2>
+          Sales Overview
+        </h2>
+
+        <p>
+          Daily delivered sales performance.
+        </p>
+
+      </div>
+
+      <strong>
+        Rs. {{ formatCurrency(periodSales) }}
+      </strong>
+
+    </div>
+
+
+    <div class="chart">
+
+      <div class="chart-area">
+
+        <svg
+          viewBox="0 0 900 220"
+          preserveAspectRatio="none"
+        >
+
+          <defs>
+
+            <linearGradient
+              id="salesReportGradient"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
+
+              <stop
+                offset="0%"
+                stop-opacity="0.25"
+              ></stop>
+
+              <stop
+                offset="100%"
+                stop-opacity="0"
+              ></stop>
+
+            </linearGradient>
+
+          </defs>
+
+
+          <!-- GRAPH FILL -->
+
+          <polygon
+            class="report-chart-fill"
+            [attr.points]="chartFillPoints"
+          ></polygon>
+
+
+          <!-- GRAPH LINE -->
+
+          <polyline
+            class="report-chart-line"
+            [attr.points]="chartPoints"
+          ></polyline>
+
+
+          <!-- SALES POINTS + HOVER -->
+
+          <ng-container
+            *ngFor="let day of dailySales"
+          >
+
+            <!-- HOVER AREA -->
+
+            <circle
+              [attr.cx]="day.x"
+              [attr.cy]="day.y"
+              r="18"
+              fill="transparent"
+              style="cursor: pointer;"
+              (mouseenter)="hoveredDay = day"
+              (mouseleave)="hoveredDay = null"
+            ></circle>
+
+
+            <!-- ACTUAL POINT -->
+
+            <circle
+              *ngIf="day.amount > 0"
+              [attr.cx]="day.x"
+              [attr.cy]="day.y"
+              r="4"
+              class="sales-point"
+              style="pointer-events: none;"
+            ></circle>
+
+          </ng-container>
+
+        </svg>
+
+
+        <!-- HOVER TOOLTIP -->
+
+        <div
+          class="chart-tooltip"
+          *ngIf="hoveredDay"
+          [style.left.%]="
+            dailySales.length > 1
+              ? (hoveredDay.x / 900) * 100
+              : 50
+          "
+          [style.top.px]="
+            hoveredDay.y - 65
+          "
+        >
+
+          <strong>
+            {{ hoveredDay.date }}
+          </strong>
+
+          <span>
+
+            Rs.
+            {{ formatCurrency(hoveredDay.amount) }}
+
+          </span>
+
+        </div>
+
+
+        <!-- GRAPH DATES -->
+
+        <div class="chart-dates">
+
+          <span>
+            {{ dailySales[0]?.shortDate }}
+          </span>
+
+          <span>
+
+            {{
+              dailySales[
+                Math.floor(
+                  dailySales.length / 2
+                )
+              ]?.shortDate
+            }}
+
+          </span>
+
+          <span>
+
+            {{
+              dailySales[
+                dailySales.length - 1
+              ]?.shortDate
+            }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- TOP PRODUCTS -->
+  <div class="sales-section">
+
+    <div class="sales-tools">
+
+      <div>
+
+        <h2>
+          Top Selling Products
+        </h2>
+
+        <p>
+          Products generating the most delivered revenue.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="top-products">
+
+      <div
+        class="top-product"
+        *ngFor="
+          let product of productSales;
+          let i = index
+        "
+      >
+
+        <div class="rank">
+
+          {{ i + 1 }}
+
+        </div>
+
+
+        <div class="product-info">
+
+          <strong>
+            {{ product.product }}
+          </strong>
+
+          <span>
+
+            {{ product.quantity }}
+
+            {{
+              product.quantity === 1
+                ? 'unit'
+                : 'units'
+            }}
+
+            sold
+
+          </span>
+
+        </div>
+
+
+        <strong class="product-revenue">
+
+          Rs.
+          {{ formatCurrency(product.revenue) }}
+
+        </strong>
+
+      </div>
+
+
+      <div
+        class="no-products"
+        *ngIf="
+          productSales.length === 0
+        "
+      >
+
+        No completed sales yet.
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- SALES TRANSACTIONS -->
+  <div class="sales-section">
+
+    <div class="sales-tools">
+
+      <div>
+
+        <h2>
+          Sales Transactions
+        </h2>
+
+        <p>
+          Completed orders included in your selected period.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="sales-table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              ORDER ID
+            </th>
+
+            <th>
+              CUSTOMER
+            </th>
+
+            <th>
+              PRODUCT
+            </th>
+
+            <th>
+              QUANTITY
+            </th>
+
+            <th>
+              DATE
+            </th>
+
+            <th>
+              AMOUNT
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr
+            *ngFor="
+              let order of periodOrdersList
+            "
+          >
+
+            <td>
+
+              <strong>
+                {{ order.id }}
+              </strong>
+
+            </td>
+
+
+            <td>
+
+              {{ order.customer }}
+
+            </td>
+
+
+            <td>
+
+              {{ order.product }}
+
+            </td>
+
+
+            <td>
+
+              {{ order.quantity ?? 1 }}
+
+            </td>
+
+
+            <td>
+
+              {{ order.date }}
+
+            </td>
+
+
+            <td>
+
+              <strong>
+
+                Rs.
+
+                {{
+                  formatCurrency(
+                    order.total ??
+                    order.amount
+                  )
+                }}
+
+              </strong>
+
+            </td>
+
+          </tr>
+
+
+          <!-- EMPTY -->
+
+          <tr
+            *ngIf="
+              periodOrdersList.length === 0
+            "
+          >
+
+            <td
+              colspan="6"
+              class="empty-state"
+            >
+
+              No completed sales in this period.
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- SUMMARY FOOTER -->
+  <div class="report-grid">
+
+    <!-- PERIOD ORDERS -->
+    <div class="report-box">
+
+      <div class="report-title">
+
+        <div>
+
+          <h2>
+            Period Orders
+          </h2>
+
+          <p>
+            Completed orders in selected period
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="today-sale-value">
+
+        {{ periodOrders }}
+
+      </div>
+
+    </div>
+
+
+    <!-- BEST PRODUCT -->
+    <div class="report-box">
+
+      <div class="report-title">
+
+        <div>
+
+          <h2>
+            Best Product
+          </h2>
+
+          <p>
+            Highest delivered revenue
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="today-sale-value">
+
+        {{ bestProduct?.product || 'No sales yet' }}
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

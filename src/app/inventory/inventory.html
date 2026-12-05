@@ -1,0 +1,328 @@
+<div class="inventory-page">
+
+  <!-- HEADER -->
+  <div class="inventory-header">
+
+    <div>
+      <h1>Inventory</h1>
+      <p>Monitor your stock and manage inventory levels.</p>
+    </div>
+
+    <button class="add-stock-btn" (click)="openAddStock()">
+      + Add Stock
+    </button>
+
+  </div>
+
+
+  <!-- SUMMARY CARDS -->
+  <div class="inventory-cards">
+
+    <div class="inventory-card">
+      <div class="card-icon">▦</div>
+
+      <div>
+        <span>Total Products</span>
+        <strong>{{ products.length }}</strong>
+      </div>
+    </div>
+
+
+    <div class="inventory-card">
+      <div class="card-icon">✓</div>
+
+      <div>
+        <span>In Stock</span>
+        <strong>{{ inStock }}</strong>
+      </div>
+    </div>
+
+
+    <div class="inventory-card">
+      <div class="card-icon warning">!</div>
+
+      <div>
+        <span>Low Stock</span>
+        <strong>{{ lowStock }}</strong>
+      </div>
+    </div>
+
+
+    <div class="inventory-card">
+      <div class="card-icon danger">×</div>
+
+      <div>
+        <span>Out of Stock</span>
+        <strong>{{ outOfStock }}</strong>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- INVENTORY SECTION -->
+  <div class="inventory-section">
+
+    <div class="inventory-tools">
+
+      <div class="search-box">
+
+        <span>⌕</span>
+
+        <input
+          type="text"
+          placeholder="Search products..."
+          [(ngModel)]="searchText">
+
+      </div>
+
+
+      <select [(ngModel)]="stockFilter">
+
+        <option value="All">All Stock</option>
+        <option value="In Stock">In Stock</option>
+        <option value="Low Stock">Low Stock</option>
+        <option value="Out of Stock">Out of Stock</option>
+
+      </select>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="inventory-table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>PRODUCT</th>
+            <th>CATEGORY</th>
+            <th>SKU</th>
+            <th>STOCK</th>
+            <th>PRICE</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr *ngFor="let product of filteredProducts">
+
+            <td>
+              <strong>{{ product.name }}</strong>
+            </td>
+
+            <td>
+              {{ product.category }}
+            </td>
+
+            <td>
+              {{ product.sku }}
+            </td>
+
+            <td>
+              <strong>{{ product.stock }}</strong>
+            </td>
+
+            <td>
+              {{ currencySymbol }} {{ product.price | number }}
+            </td>
+
+            <td>
+
+              <span
+                class="stock-status"
+                [class.in-stock]="getStatus(product.stock) === 'In Stock'"
+                [class.low-stock]="getStatus(product.stock) === 'Low Stock'"
+                [class.out-stock]="getStatus(product.stock) === 'Out of Stock'">
+
+                {{ getStatus(product.stock) }}
+
+              </span>
+
+            </td>
+
+            <td>
+
+              <div class="actions">
+
+                <button
+                  class="edit-btn"
+                  (click)="editStock(product)">
+                  Edit
+                </button>
+
+                <button
+                  class="delete-btn"
+                  (click)="deleteStock(product.id)">
+                  Delete
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+
+          <tr *ngIf="filteredProducts.length === 0">
+
+            <td
+              colspan="7"
+              class="empty-state">
+
+              No inventory items found.
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- ADD / EDIT MODAL -->
+  <div
+    class="modal-overlay"
+    *ngIf="showModal"
+    (click)="closeModal()">
+
+
+    <div
+      class="inventory-modal"
+      (click)="$event.stopPropagation()">
+
+
+      <div class="modal-header">
+
+        <div>
+
+          <h2>
+            {{ editingProduct ? 'Edit Stock' : 'Add Stock' }}
+          </h2>
+
+          <p>
+            Manage your inventory information.
+          </p>
+
+        </div>
+
+
+        <button
+          class="close-btn"
+          (click)="closeModal()">
+
+          ×
+
+        </button>
+
+      </div>
+
+
+      <!-- FORM -->
+      <div class="form-grid">
+
+
+        <div class="form-group">
+
+          <label>Product Name</label>
+
+          <input
+            type="text"
+            [(ngModel)]="productForm.name"
+            placeholder="Product name">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Category</label>
+
+          <input
+            type="text"
+            [(ngModel)]="productForm.category"
+            placeholder="Category">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>SKU</label>
+
+          <input
+            type="text"
+            [(ngModel)]="productForm.sku"
+            placeholder="SKU">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Stock Quantity</label>
+
+          <input
+            type="number"
+            [(ngModel)]="productForm.stock"
+            placeholder="Stock">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Price ({{ currencySymbol }})</label>
+
+          <input
+            type="number"
+            [(ngModel)]="productForm.price"
+            placeholder="Price">
+
+        </div>
+
+
+      </div>
+
+
+      <!-- FOOTER -->
+      <div class="modal-footer">
+
+        <button
+          class="cancel-btn"
+          (click)="closeModal()">
+
+          Cancel
+
+        </button>
+
+
+        <button
+          class="save-btn"
+          (click)="saveStock()">
+
+          {{ editingProduct ? 'Update Stock' : 'Save Stock' }}
+
+        </button>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,957 @@
+<div class="dashboard">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+
+      <img
+        class="brand-logo"
+        [src]="businessLogo"
+        alt="Business Logo"
+      >
+
+      <div class="brand-text">
+
+        <h2>MAHARISHI</h2>
+
+        <span>
+          BUSINESS MANAGEMENT
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <nav class="navigation">
+
+      <p class="nav-label">
+        MAIN MENU
+      </p>
+
+
+      <a class="nav-item active">
+        <span>⌂</span>
+        Dashboard
+      </a>
+
+
+      <a
+        class="nav-item"
+        routerLink="/products"
+      >
+        <span>▣</span>
+        Products
+      </a>
+
+
+      <a
+        class="nav-item"
+        routerLink="/customers"
+      >
+        <span>♙</span>
+        Customers
+      </a>
+
+
+      <a
+        class="nav-item"
+        routerLink="/orders"
+      >
+        <span>▤</span>
+        Orders
+      </a>
+
+
+      <a
+        class="nav-item"
+        routerLink="/inventory"
+      >
+        <span>▥</span>
+        Inventory
+      </a>
+
+
+      <p class="nav-label second">
+        ANALYTICS
+      </p>
+
+
+      <a
+        class="nav-item"
+        routerLink="/sales-reports"
+      >
+        <span>◈</span>
+        Sales & Reports
+      </a>
+
+
+      <a
+        class="nav-item"
+        routerLink="/settings"
+      >
+        <span>⚙</span>
+        Settings
+      </a>
+
+    </nav>
+
+
+   <div class="sidebar-footer">
+
+  <strong>
+    Business Management
+  </strong>
+
+  <span>
+    Version 1.0
+  </span>
+
+  <button
+    class="logout-button"
+    type="button"
+    (click)="logout()"
+  >
+    <span>↪</span>
+    Logout
+  </button>
+
+</div>
+
+  </aside>
+
+
+  <!-- TOPBAR -->
+
+  <header class="topbar">
+
+    <h1>
+      Business Management System
+    </h1>
+
+    <p>
+      Welcome back, {{ businessName }} 👋
+    </p>
+
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+
+  <main class="content">
+
+    <h2 class="dashboard-title">
+      Dashboard
+    </h2>
+
+    <p class="subtitle">
+      Manage your business from one place.
+    </p>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h3>
+          Products
+        </h3>
+
+        <p class="number">
+          {{ totalProducts }}
+        </p>
+
+        <span>
+          Total products
+        </span>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>
+          Customers
+        </h3>
+
+        <p class="number">
+          {{ totalCustomers }}
+        </p>
+
+        <span>
+          Registered customers
+        </span>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>
+          Orders
+        </h3>
+
+        <p class="number">
+          {{ totalOrders }}
+        </p>
+
+        <span>
+          Total orders
+        </span>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>
+          Sales
+        </h3>
+
+        <p class="number">
+          {{ formatCurrency(totalSales) }}
+        </p>
+
+        <span>
+          Completed sales
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- SALES OVERVIEW -->
+
+    <section class="dashboard-section">
+
+      <div class="section-header">
+
+        <div>
+
+          <h2>
+            Sales Overview
+          </h2>
+
+          <p>
+            Sales performance based on completed orders.
+          </p>
+
+        </div>
+
+
+        <select
+          [value]="chartRange"
+          (change)="changeChartRange($event)"
+        >
+
+          <option value="1day">
+            Today
+          </option>
+
+          <option value="30days">
+            Last 30 Days
+          </option>
+
+          <option value="7months">
+            Last 7 Months
+          </option>
+
+          <option value="thisYear">
+            This Year
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="chart-container">
+
+
+        <!-- TOTAL SALES -->
+
+        <div class="chart-amount">
+
+          {{ formatCurrency(dailyChartTotal) }}
+
+          <span>
+            {{ chartTitle }}
+          </span>
+
+        </div>
+
+
+        <!-- GRAPH -->
+
+        <svg
+          viewBox="0 0 900 300"
+          preserveAspectRatio="none"
+          style="overflow: visible;"
+        >
+
+          <defs>
+
+            <linearGradient
+              id="salesGradient"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
+
+              <stop
+                offset="0%"
+                stop-opacity="0.22"
+              >
+              </stop>
+
+              <stop
+                offset="100%"
+                stop-opacity="0"
+              >
+              </stop>
+
+            </linearGradient>
+
+          </defs>
+
+
+          <!-- GRAPH AREA -->
+
+          <polygon
+            class="chart-fill"
+            [attr.points]="dailyChartFillPoints"
+          >
+          </polygon>
+
+
+          <!-- GRAPH LINE -->
+
+          <polyline
+            class="chart-line"
+            fill="none"
+            [attr.points]="dailyChartPoints"
+            stroke="#c56a2d"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            style="
+              filter: drop-shadow(
+                0 2px 3px
+                rgba(197,106,45,0.28)
+              );
+            "
+          >
+          </polyline>
+
+
+          <!-- DATA POINTS -->
+
+          <ng-container
+            *ngFor="let day of dailySales"
+          >
+
+            <!-- LARGE HOVER AREA -->
+
+            <circle
+              [attr.cx]="day.x"
+              [attr.cy]="day.y"
+              r="22"
+              fill="transparent"
+              stroke="transparent"
+              style="cursor: pointer;"
+              (mouseenter)="showDayTooltip(day)"
+              (mouseleave)="hideDayTooltip()"
+            >
+            </circle>
+
+
+            <!-- OUTER SALES POINT -->
+
+            <circle
+              *ngIf="day.hasSale"
+              [attr.cx]="day.x"
+              [attr.cy]="day.y"
+              r="8"
+              fill="#ffffff"
+              stroke="#c56a2d"
+              stroke-width="4"
+              style="cursor: pointer;"
+              (mouseenter)="showDayTooltip(day)"
+              (mouseleave)="hideDayTooltip()"
+            >
+            </circle>
+
+
+            <!-- INNER SALES POINT -->
+
+            <circle
+              *ngIf="day.hasSale"
+              [attr.cx]="day.x"
+              [attr.cy]="day.y"
+              r="3"
+              fill="#c56a2d"
+              style="pointer-events: none;"
+            >
+            </circle>
+
+
+            <!-- DELIVERY TICK -->
+
+            <text
+              *ngIf="day.hasSale"
+              [attr.x]="day.x"
+              [attr.y]="day.y - 18"
+              text-anchor="middle"
+              font-size="14"
+              font-weight="bold"
+              fill="#c56a2d"
+              style="
+                pointer-events: none;
+                user-select: none;
+              "
+            >
+              ✓
+            </text>
+
+          </ng-container>
+
+
+          <!-- =====================================
+               COMPACT PREMIUM HOVER TOOLTIP
+          ====================================== -->
+
+          <!-- =====================================
+     COMPACT PREMIUM HOVER TOOLTIP
+====================================== -->
+
+<g
+  *ngIf="hoveredDay"
+  [attr.transform]="
+    'translate(' +
+    tooltipX +
+    ',' +
+    tooltipY +
+    ')'
+  "
+  style="pointer-events: none;"
+>
+
+  <!-- SHADOW -->
+  <rect
+    x="-92"
+    y="-101"
+    width="184"
+    height="78"
+    rx="11"
+    fill="#000000"
+    opacity="0.16"
+    transform="translate(0,4)"
+  >
+  </rect>
+
+
+  <!-- MAIN BOX -->
+  <rect
+    x="-92"
+    y="-101"
+    width="184"
+    height="78"
+    rx="11"
+    fill="#17130f"
+    stroke="#c56a2d"
+    stroke-width="1.2"
+    opacity="0.98"
+  >
+  </rect>
+
+
+  <!-- DATE -->
+  <text
+    x="0"
+    y="-77"
+    text-anchor="middle"
+    fill="#f1e8df"
+    font-size="10"
+    font-weight="600"
+  >
+    {{ hoveredDay?.date }}
+  </text>
+
+
+  <!-- DIVIDER -->
+  <line
+    x1="-69"
+    y1="-64"
+    x2="69"
+    y2="-64"
+    stroke="#493a31"
+    stroke-width="1"
+  >
+  </line>
+
+
+  <!-- COMPLETED SALES -->
+  <text
+    x="0"
+    y="-44"
+    text-anchor="middle"
+    fill="#d8cec5"
+    font-size="9"
+    font-weight="500"
+  >
+    ✓ Completed Sales
+  </text>
+
+
+  <!-- AMOUNT -->
+  <text
+    x="0"
+    y="-25"
+    text-anchor="middle"
+    fill="#f0a15d"
+    font-size="14"
+    font-weight="800"
+  >
+    {{ formatCurrency(hoveredDay?.amount ?? 0) }}
+  </text>
+
+
+  <!-- POINTER -->
+  <path
+    d="M -7,-23 L 0,-11 L 7,-23 Z"
+    fill="#17130f"
+    stroke="#c56a2d"
+    stroke-width="1.2"
+    stroke-linejoin="round"
+  >
+  </path>
+
+</g>
+
+
+        </svg>
+
+
+        <!-- GRAPH LABELS -->
+
+        <div class="chart-labels">
+
+          <span>
+            {{ chartLabel1 }}
+          </span>
+
+          <span>
+            {{ chartLabel2 }}
+          </span>
+
+          <span>
+            {{ chartLabel3 }}
+          </span>
+
+          <span>
+            {{ chartLabel4 }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- INVENTORY + QUICK INFO -->
+
+    <section class="bottom-grid">
+
+
+      <!-- INVENTORY STATUS -->
+
+      <div class="dashboard-section inventory-section">
+
+        <div class="section-header">
+
+          <div>
+
+            <h2>
+              Inventory Status
+            </h2>
+
+            <p>
+              Current stock overview.
+            </p>
+
+          </div>
+
+
+          <button
+            class="view-button"
+            routerLink="/inventory"
+          >
+            View All
+          </button>
+
+        </div>
+
+
+        <div class="inventory-content">
+
+          <div class="inventory-circle">
+
+            <div>
+
+              <strong>
+                {{ inventoryHealth }}%
+              </strong>
+
+              <span>
+                Healthy
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="inventory-items">
+
+
+            <div class="inventory-item">
+
+              <div>
+
+                <span
+                  class="inventory-dot in-stock"
+                >
+                </span>
+
+                <span>
+                  In Stock
+                </span>
+
+              </div>
+
+              <strong>
+                {{ inStockProducts }}
+              </strong>
+
+            </div>
+
+
+            <div class="inventory-item">
+
+              <div>
+
+                <span
+                  class="inventory-dot low-stock"
+                >
+                </span>
+
+                <span>
+                  Low Stock
+                </span>
+
+              </div>
+
+              <strong>
+                {{ lowStockProducts }}
+              </strong>
+
+            </div>
+
+
+            <div class="inventory-item">
+
+              <div>
+
+                <span
+                  class="inventory-dot out-stock"
+                >
+                </span>
+
+                <span>
+                  Out of Stock
+                </span>
+
+              </div>
+
+              <strong>
+                {{ outOfStockProducts }}
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- BUSINESS SUMMARY -->
+
+      <div class="dashboard-section quick-section">
+
+        <div class="section-header">
+
+          <div>
+
+            <h2>
+              Business Summary
+            </h2>
+
+            <p>
+              Today's quick overview.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="quick-list">
+
+
+          <!-- TODAY SALES -->
+
+          <div class="quick-item">
+
+            <div class="quick-icon orange-icon">
+              ↗
+            </div>
+
+
+            <div>
+
+              <strong>
+                Today's Sales
+              </strong>
+
+              <span>
+                Revenue generated today
+              </span>
+
+            </div>
+
+
+            <b>
+              {{ formatCurrency(todaySales) }}
+            </b>
+
+          </div>
+
+
+          <!-- PENDING ORDERS -->
+
+          <div class="quick-item">
+
+            <div class="quick-icon brown-icon">
+              ◉
+            </div>
+
+
+            <div>
+
+              <strong>
+                Pending Orders
+              </strong>
+
+              <span>
+                Orders waiting to process
+              </span>
+
+            </div>
+
+
+            <b>
+              {{ pendingOrders }}
+            </b>
+
+          </div>
+
+
+          <!-- LOW STOCK -->
+
+          <div class="quick-item">
+
+            <div class="quick-icon dark-icon">
+              !
+            </div>
+
+
+            <div>
+
+              <strong>
+                Low Stock Alerts
+              </strong>
+
+              <span>
+                Products need attention
+              </span>
+
+            </div>
+
+
+            <b>
+              {{ lowStockProducts }}
+            </b>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RECENT ORDERS -->
+
+    <section class="dashboard-section orders-section">
+
+      <div class="section-header">
+
+        <div>
+
+          <h2>
+            Recent Orders
+          </h2>
+
+          <p>
+            Latest transactions from your business.
+          </p>
+
+        </div>
+
+
+        <button
+          class="view-button"
+          routerLink="/orders"
+        >
+          View All
+        </button>
+
+      </div>
+
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>
+                ORDER ID
+              </th>
+
+              <th>
+                CUSTOMER
+              </th>
+
+              <th>
+                PRODUCT
+              </th>
+
+              <th>
+                DATE
+              </th>
+
+              <th>
+                AMOUNT
+              </th>
+
+              <th>
+                STATUS
+              </th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            <tr
+              *ngFor="let order of recentOrders"
+            >
+
+              <td>
+                {{ order.id }}
+              </td>
+
+              <td>
+                {{ order.customer }}
+              </td>
+
+              <td>
+                {{ order.product }}
+              </td>
+
+              <td>
+                {{ order.date }}
+              </td>
+
+              <td>
+
+                {{ formatCurrency(
+                  order.total ?? order.amount
+                ) }}
+
+              </td>
+
+              <td>
+
+                <span
+                  class="status"
+                  [class.completed]="
+                    order.status === 'Completed'
+                  "
+                  [class.pending]="
+                    order.status === 'Pending'
+                  "
+                  [class.cancelled]="
+                    order.status === 'Cancelled'
+                  "
+                >
+
+                  {{ order.status }}
+
+                </span>
+
+              </td>
+
+            </tr>
+
+
+            <!-- EMPTY STATE -->
+
+            <tr
+              *ngIf="recentOrders.length === 0"
+            >
+
+              <td
+                colspan="6"
+                class="empty-state"
+              >
+                No orders available yet.
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+</div>

@@ -1,0 +1,899 @@
+.sales-page {
+  min-height: 100vh;
+  background: #f8f3ec;
+  padding: 40px;
+  color: #2b211b;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* HEADER */
+
+.sales-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.sales-header h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+}
+
+.sales-header p {
+  margin: 0;
+  color: #806f61;
+  font-size: 14px;
+}
+
+.add-sale-btn {
+  border: none;
+  background: #d9772b;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-sale-btn:hover {
+  background: #bd601e;
+}
+
+
+/* CARDS */
+
+.sales-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.sales-card {
+  background: white;
+  border: 1px solid #eadfd3;
+  border-radius: 15px;
+  padding: 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  box-shadow:
+    0 5px 20px rgba(70, 45, 25, 0.05);
+}
+
+.sales-card span {
+  display: block;
+  color: #8b7969;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.sales-card strong {
+  font-size: 21px;
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+
+  background: #fff0df;
+  color: #d9772b;
+
+  border-radius: 11px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+}
+
+
+/* REPORT GRID */
+
+.report-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 22px;
+  margin-bottom: 25px;
+}
+
+.report-box {
+  background: white;
+  border: 1px solid #eadfd3;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.report-title {
+  margin-bottom: 20px;
+}
+
+.report-title h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+
+.report-title p {
+  margin: 0;
+  color: #8d7b6c;
+  font-size: 12px;
+}
+
+
+/* CHART */
+
+.chart {
+  height: 280px;
+  display: flex;
+  gap: 15px;
+}
+
+.chart-y {
+  width: 40px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding-bottom: 28px;
+}
+
+.chart-y span {
+  color: #a08e7f;
+  font-size: 10px;
+  text-align: right;
+}
+
+.chart-area {
+  flex: 1;
+  position: relative;
+  border-bottom: 1px solid #ded2c7;
+}
+
+.grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #eee4da;
+}
+
+.line-1 {
+  top: 0;
+}
+
+.line-2 {
+  top: 20%;
+}
+
+.line-3 {
+  top: 40%;
+}
+
+.line-4 {
+  top: 60%;
+}
+
+.line-5 {
+  top: 80%;
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+
+  padding: 0 8px;
+}
+
+.bar-column {
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+
+  position: relative;
+}
+
+.bar {
+  width: 22px;
+
+  min-height: 4px;
+
+  background: #d9772b;
+
+  border-radius: 5px 5px 0 0;
+
+  transition: 0.2s;
+}
+
+.bar:hover {
+  background: #bd601e;
+}
+
+.bar-column span {
+  margin-top: 8px;
+
+  font-size: 10px;
+  color: #8d7b6c;
+}
+
+
+/* TOP PRODUCTS */
+
+.top-products {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top-product {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  background: #fffaf4;
+}
+
+.rank {
+  width: 30px;
+  height: 30px;
+
+  border-radius: 8px;
+
+  background: #fff0df;
+  color: #d9772b;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.product-info {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.product-info strong {
+  font-size: 13px;
+}
+
+.product-info span {
+  color: #978576;
+  font-size: 11px;
+}
+
+.product-revenue {
+  font-size: 12px;
+}
+
+.no-products {
+  text-align: center;
+  color: #978576;
+  padding: 30px;
+}
+
+
+/* SALES SECTION */
+
+.sales-section {
+  background: white;
+
+  border: 1px solid #eadfd3;
+
+  border-radius: 16px;
+
+  padding: 24px;
+}
+
+.sales-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  margin-bottom: 22px;
+}
+
+.sales-tools h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+
+.sales-tools p {
+  margin: 0;
+  color: #8d7b6c;
+  font-size: 12px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+}
+
+.search-box {
+  width: 250px;
+  height: 42px;
+
+  border: 1px solid #dfd2c5;
+  border-radius: 9px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 12px;
+
+  background: #fffdfa;
+}
+
+.search-box span {
+  font-size: 20px;
+  color: #9a8877;
+  margin-right: 7px;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.filters select {
+  border: 1px solid #dfd2c5;
+  border-radius: 9px;
+
+  padding: 0 12px;
+
+  background: #fffdfa;
+  color: #4a392d;
+}
+
+
+/* TABLE */
+
+.sales-table-wrapper {
+  overflow-x: auto;
+}
+
+.sales-table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sales-table-wrapper th {
+  text-align: left;
+
+  padding: 14px 12px;
+
+  font-size: 11px;
+  color: #8d7b6c;
+
+  border-bottom: 1px solid #eadfd3;
+}
+
+.sales-table-wrapper td {
+  padding: 16px 12px;
+
+  border-bottom: 1px solid #f0e8df;
+
+  font-size: 13px;
+  color: #59483b;
+}
+
+.sales-table-wrapper tbody tr:hover {
+  background: #fffaf4;
+}
+
+
+/* STATUS */
+
+.status {
+  display: inline-flex;
+
+  padding: 6px 10px;
+
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status.completed {
+  background: #e8f5eb;
+  color: #28733a;
+}
+
+.status.pending {
+  background: #fff0df;
+  color: #c26420;
+}
+
+.status.cancelled {
+  background: #f9e8e5;
+  color: #a94c3e;
+}
+
+
+/* ACTIONS */
+
+.actions {
+  display: flex;
+  gap: 7px;
+}
+
+.actions button {
+  border: none;
+
+  padding: 7px 11px;
+
+  border-radius: 7px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: #fff0df;
+  color: #c26420;
+}
+
+.delete-btn {
+  background: #f9e8e5;
+  color: #a94c3e;
+}
+
+.empty-state {
+  text-align: center;
+
+  padding: 45px !important;
+
+  color: #9a897b !important;
+}
+
+
+/* MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(38, 27, 19, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  z-index: 9999;
+}
+
+.sale-modal {
+  width: 100%;
+  max-width: 570px;
+
+  background: white;
+
+  border-radius: 17px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+  padding: 23px 25px;
+
+  border-bottom: 1px solid #eee4da;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  margin: 0 0 5px;
+}
+
+.modal-header p {
+  margin: 0;
+
+  color: #8d7b6c;
+
+  font-size: 12px;
+}
+
+.close-btn {
+  width: 34px;
+  height: 34px;
+
+  border: none;
+
+  background: #f5eee8;
+
+  border-radius: 8px;
+
+  font-size: 22px;
+
+  cursor: pointer;
+}
+
+
+/* FORM */
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 18px;
+
+  padding: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  height: 43px;
+
+  border: 1px solid #dfd2c5;
+
+  border-radius: 8px;
+
+  padding: 0 12px;
+
+  outline: none;
+
+  background: #fffdfa;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #d9772b;
+}
+
+
+/* FOOTER */
+
+.modal-footer {
+  padding: 18px 25px;
+
+  border-top: 1px solid #eee4da;
+
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 10px;
+}
+
+.cancel-btn,
+.save-btn {
+  border: none;
+
+  padding: 11px 18px;
+
+  border-radius: 8px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: #f1ebe5;
+  color: #5e4b3d;
+}
+
+.save-btn {
+  background: #d9772b;
+  color: white;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+  .sales-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .sales-page {
+    padding: 25px;
+  }
+
+  .sales-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .sales-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .sales-tools {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filters {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .search-box {
+    width: auto;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* ================================
+   SALES GRAPH COLOR FIX
+   ================================ */
+
+.report-chart-line {
+  fill: none;
+  stroke: #d9772b;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.report-chart-fill {
+  fill: url(#salesReportGradient);
+  opacity: 1;
+}
+
+#salesReportGradient stop:first-child {
+  stop-color: #d9772b;
+}
+
+#salesReportGradient stop:last-child {
+  stop-color: #d9772b;
+}
+
+.sales-point {
+  fill: #ffffff;
+  stroke: #d9772b;
+  stroke-width: 3;
+}
+
+.chart-tooltip {
+  background: #ffffff;
+  color: #2b211b;
+  border: 1px solid #eadfd3;
+  box-shadow: 0 8px 20px rgba(43, 33, 27, 0.12);
+}
+
+.chart-tooltip strong {
+  color: #2b211b;
+}
+
+.chart-tooltip span {
+  color: #d9772b;
+}
+
+/* =========================================
+   SALES REPORTS - GRAPH + PERIOD FIX
+   ========================================= */
+
+/* ---------- PERIOD BUTTONS ---------- */
+
+.period-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 0 14px 0;
+}
+
+.period-buttons button {
+  border: 1px solid #eadfd3;
+  background: #ffffff;
+  color: #5f5046;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.period-buttons button:hover {
+  background: #fff5ec;
+  border-color: #d9772b;
+  color: #d9772b;
+}
+
+.period-buttons button.active-period {
+  background: #d9772b;
+  border-color: #d9772b;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(217, 119, 43, 0.18);
+}
+
+
+/* ---------- GRAPH BOX ---------- */
+
+.chart-box {
+  position: relative;
+}
+
+.chart {
+  width: 100%;
+  height: 320px;
+  display: block;
+  position: relative;
+}
+
+.chart-area {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+
+/* ---------- SVG ---------- */
+
+.chart-area svg {
+  width: 100%;
+  height: 260px;
+  display: block;
+  overflow: visible;
+}
+
+
+/* ---------- SALES LINE ---------- */
+
+.report-chart-line {
+  fill: none;
+  stroke: #d9772b;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ---------- SALES FILL ---------- */
+
+.report-chart-fill {
+  fill: url(#salesReportGradient);
+}
+
+
+/* ---------- GRADIENT ---------- */
+
+#salesReportGradient stop:first-child {
+  stop-color: #d9772b;
+}
+
+#salesReportGradient stop:last-child {
+  stop-color: #d9772b;
+}
+
+
+/* ---------- SALES POINT ---------- */
+
+.sales-point {
+  fill: #ffffff;
+  stroke: #d9772b;
+  stroke-width: 3;
+}
+
+
+/* ---------- HOVER TOOLTIP ---------- */
+
+.chart-tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  z-index: 20;
+
+  min-width: 125px;
+  padding: 9px 12px;
+
+  background: #2b211b;
+  color: #ffffff;
+
+  border: 1px solid #3d2f27;
+  border-radius: 8px;
+
+  box-shadow: 0 8px 20px rgba(43, 33, 27, 0.18);
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.chart-tooltip strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.chart-tooltip span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f0a15d;
+}
+
+
+/* ---------- DATE LABELS ---------- */
+
+.chart-dates {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 0;
+
+  color: #806f61;
+  font-size: 12px;
+}
+
+.chart-dates span {
+  white-space: nowrap;
+}
+
+
+/* ---------- GRAPH BOX SPACING ---------- */
+
+.chart-box .report-title {
+  margin-bottom: 8px;
+}

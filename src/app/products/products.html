@@ -1,0 +1,490 @@
+<div class="products-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+
+    <div>
+      <h1>Products</h1>
+      <p>Manage your products, stock and pricing.</p>
+    </div>
+
+    <button
+      type="button"
+      class="add-product-btn"
+      (click)="openAddProduct()"
+    >
+      <span>+</span>
+      Add Product
+    </button>
+
+  </div>
+
+
+  <!-- SUMMARY CARDS -->
+  <div class="product-summary">
+
+    <div class="summary-card">
+      <div class="summary-icon">📦</div>
+
+      <div>
+        <p>Total Products</p>
+        <h2>{{ products.length }}</h2>
+      </div>
+    </div>
+
+
+    <div class="summary-card">
+      <div class="summary-icon">✓</div>
+
+      <div>
+        <p>In Stock</p>
+
+        <h2>
+          {{ products.filter(p => p.stock > 20).length }}
+        </h2>
+      </div>
+    </div>
+
+
+    <div class="summary-card">
+      <div class="summary-icon">⚠</div>
+
+      <div>
+        <p>Low Stock</p>
+
+        <h2>
+          {{ products.filter(p => p.stock > 0 && p.stock <= 20).length }}
+        </h2>
+      </div>
+    </div>
+
+
+    <div class="summary-card">
+      <div class="summary-icon">✕</div>
+
+      <div>
+        <p>Out of Stock</p>
+
+        <h2>
+          {{ products.filter(p => p.stock === 0).length }}
+        </h2>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- PRODUCTS SECTION -->
+  <section class="products-section">
+
+    <div class="section-top">
+
+      <div>
+        <h2>Product List</h2>
+
+        <p>
+          All products currently available in your business.
+        </p>
+      </div>
+
+
+      <div class="product-tools">
+
+        <!-- SEARCH -->
+        <div class="search-box">
+
+          <span>⌕</span>
+
+          <input
+            type="text"
+            [(ngModel)]="searchTerm"
+            placeholder="Search products..."
+          >
+
+        </div>
+
+
+        <!-- FILTER -->
+        <div class="filter-container">
+
+          <button
+            type="button"
+            class="filter-btn"
+            (click)="toggleFilterMenu()"
+          >
+            ☰ Filter
+          </button>
+
+
+          <div
+            class="filter-menu"
+            *ngIf="showFilterMenu"
+          >
+
+            <div class="filter-title">
+              Filter Products
+            </div>
+
+
+            <button
+              type="button"
+              (click)="setFilter('all')"
+            >
+              <span>
+                {{ filterStatus === 'all' ? '●' : '○' }}
+              </span>
+
+              All Products
+            </button>
+
+
+            <button
+              type="button"
+              (click)="setFilter('in-stock')"
+            >
+              <span>
+                {{ filterStatus === 'in-stock' ? '●' : '○' }}
+              </span>
+
+              In Stock
+            </button>
+
+
+            <button
+              type="button"
+              (click)="setFilter('low-stock')"
+            >
+              <span>
+                {{ filterStatus === 'low-stock' ? '●' : '○' }}
+              </span>
+
+              Low Stock
+            </button>
+
+
+            <button
+              type="button"
+              (click)="setFilter('out-stock')"
+            >
+              <span>
+                {{ filterStatus === 'out-stock' ? '●' : '○' }}
+              </span>
+
+              Out of Stock
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- PRODUCT TABLE -->
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr *ngFor="let product of filteredProducts">
+
+            <!-- PRODUCT -->
+            <td>
+
+              <div class="product-name">
+
+                <div class="product-image">
+                  📦
+                </div>
+
+                <div>
+
+                  <strong>
+                    {{ product.name }}
+                  </strong>
+
+                  <small>
+                    {{ product.sku }}
+                  </small>
+
+                </div>
+
+              </div>
+
+            </td>
+
+
+            <!-- CATEGORY -->
+            <td>
+              {{ product.category }}
+            </td>
+
+
+            <!-- PRICE -->
+            <td>
+              {{ currencySymbol }} {{ product.price | number }}
+            </td>
+
+
+            <!-- STOCK -->
+            <td>
+              {{ product.stock }}
+            </td>
+
+
+            <!-- STATUS -->
+            <td>
+
+              <span
+                class="status"
+                [class.in-stock]="product.stock > 20"
+                [class.low-stock]="product.stock > 0 && product.stock <= 20"
+                [class.out-stock]="product.stock === 0"
+              >
+
+                {{ getStatus(product.stock) }}
+
+              </span>
+
+            </td>
+
+
+            <!-- ACTION -->
+            <td>
+
+              <div class="action-menu">
+
+                <button
+                  type="button"
+                  class="action-btn"
+                  (click)="editProduct(product)"
+                >
+                  ✎
+                </button>
+
+
+                <button
+                  type="button"
+                  class="action-delete-btn"
+                  (click)="deleteProduct(product)"
+                >
+                  🗑
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <!-- ADD / EDIT PRODUCT MODAL -->
+  <div
+    class="modal-overlay"
+    *ngIf="showAddProduct"
+    (click)="closeAddProduct()"
+  >
+
+    <div
+      class="product-modal"
+      (click)="$event.stopPropagation()"
+    >
+
+      <!-- MODAL HEADER -->
+      <div class="modal-header">
+
+        <div>
+
+          <h2>
+            {{ showEditProduct ? 'Edit Product' : 'Add New Product' }}
+          </h2>
+
+          <p>
+            {{ showEditProduct
+              ? 'Update your product information.'
+              : 'Add a new product to your inventory.'
+            }}
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="modal-close"
+          (click)="closeAddProduct()"
+        >
+          ✕
+        </button>
+
+      </div>
+
+
+      <!-- FORM -->
+      <form
+        (ngSubmit)="showEditProduct ? updateProduct() : addProduct()"
+      >
+
+        <!-- PRODUCT NAME -->
+        <div class="form-group">
+
+          <label>
+            Product Name
+          </label>
+
+          <input
+            type="text"
+            name="productName"
+            [(ngModel)]="newProduct.name"
+            placeholder="Enter product name"
+          >
+
+        </div>
+
+
+        <!-- SKU -->
+        <div class="form-group">
+
+          <label>
+            SKU
+          </label>
+
+          <input
+            type="text"
+            name="sku"
+            [(ngModel)]="newProduct.sku"
+            placeholder="Example: SKU-1006"
+          >
+
+        </div>
+
+
+        <!-- CATEGORY -->
+        <div class="form-group">
+
+          <label>
+            Category
+          </label>
+
+          <select
+            name="category"
+            [(ngModel)]="newProduct.category"
+          >
+
+            <option value="Clothing">
+              Clothing
+            </option>
+
+            <option value="Accessories">
+              Accessories
+            </option>
+
+            <option value="Footwear">
+              Footwear
+            </option>
+
+            <option value="Electronics">
+              Electronics
+            </option>
+
+            <option value="Other">
+              Other
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- PRICE + STOCK -->
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label>
+              Price
+            </label>
+
+            <input
+              type="number"
+              name="price"
+              [(ngModel)]="newProduct.price"
+              placeholder="0"
+              min="0"
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Stock
+            </label>
+
+            <input
+              type="number"
+              name="stock"
+              [(ngModel)]="newProduct.stock"
+              placeholder="0"
+              min="0"
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- MODAL BUTTONS -->
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="closeAddProduct()"
+          >
+            Cancel
+          </button>
+
+
+          <button
+            type="submit"
+            class="save-product-btn"
+          >
+            {{ showEditProduct ? 'Update Product' : 'Add Product' }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

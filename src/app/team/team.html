@@ -1,0 +1,257 @@
+<div class="team-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Team</h1>
+      <p>Manage your employees and their access.</p>
+    </div>
+
+    <button
+      class="add-btn"
+      (click)="openAddForm()">
+      + Add Employee
+    </button>
+
+  </div>
+
+  <div
+    *ngIf="message"
+    class="success-message">
+    {{ message }}
+  </div>
+
+  <div
+    *ngIf="errorMessage"
+    class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- EMPLOYEE FORM -->
+
+  <div
+    class="form-card"
+    *ngIf="showForm">
+
+    <div class="form-header">
+
+      <h2>
+        {{ editingEmployee ? 'Edit Employee' : 'Add Employee' }}
+      </h2>
+
+      <button
+        class="close-btn"
+        (click)="closeForm()">
+        ×
+      </button>
+
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+
+        <label>Name</label>
+
+        <input
+          type="text"
+          [(ngModel)]="form.name"
+          placeholder="Employee name">
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Email</label>
+
+        <input
+          type="email"
+          [(ngModel)]="form.email"
+          placeholder="employee@example.com">
+
+      </div>
+
+      <div class="form-group">
+
+        <label>
+          Password
+          <span *ngIf="editingEmployee">
+            (leave blank to keep current password)
+          </span>
+        </label>
+
+        <input
+          type="password"
+          [(ngModel)]="form.password"
+          placeholder="Password">
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Role</label>
+
+        <select [(ngModel)]="form.role">
+
+          <option value="Manager">
+            Manager
+          </option>
+
+          <option value="Staff">
+            Staff
+          </option>
+
+        </select>
+
+      </div>
+
+      <div
+        class="active-control"
+        *ngIf="editingEmployee">
+
+        <label>
+          <input
+            type="checkbox"
+            [(ngModel)]="form.isActive">
+
+          Active
+        </label>
+
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+
+      <button
+        class="cancel-btn"
+        (click)="closeForm()">
+        Cancel
+      </button>
+
+      <button
+        class="save-btn"
+        [disabled]="saving"
+        (click)="saveEmployee()">
+
+        {{ saving ? 'Saving...' : 'Save Employee' }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- EMPLOYEE LIST -->
+
+  <div class="table-card">
+
+    <div class="table-header">
+
+      <h2>Employees</h2>
+
+      <span>
+        {{ employees.length }} employee{{ employees.length === 1 ? '' : 's' }}
+      </span>
+
+    </div>
+
+    <div
+      *ngIf="loading"
+      class="loading">
+      Loading employees...
+    </div>
+
+    <div
+      *ngIf="!loading && employees.length === 0"
+      class="empty">
+      No employees found.
+      Click <strong>+ Add Employee</strong> to create one.
+    </div>
+
+    <div
+      class="table-wrapper"
+      *ngIf="!loading && employees.length > 0">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let employee of employees">
+
+            <td>
+              <strong>{{ employee.name }}</strong>
+            </td>
+
+            <td>
+              {{ employee.email }}
+            </td>
+
+            <td>
+
+              <span
+                class="role-badge"
+                [ngClass]="getRoleClass(employee.role)">
+
+                {{ employee.role }}
+
+              </span>
+
+            </td>
+
+            <td>
+
+              <span
+                class="status-badge"
+                [class.active]="employee.isActive"
+                [class.inactive]="!employee.isActive">
+
+                {{ employee.isActive ? 'Active' : 'Disabled' }}
+
+              </span>
+
+            </td>
+
+            <td>
+
+              <div class="actions">
+
+                <button
+                  class="edit-btn"
+                  (click)="openEditForm(employee)">
+                  Edit
+                </button>
+
+                <button
+                  class="delete-btn"
+                  (click)="deleteEmployee(employee)">
+                  Delete
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

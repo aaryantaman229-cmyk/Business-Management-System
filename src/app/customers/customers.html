@@ -1,0 +1,272 @@
+<div class="customers-page">
+
+  <!-- TOP -->
+  <div class="customers-header">
+
+    <div>
+      <h1>Customers</h1>
+      <p>Manage your customers and their information.</p>
+    </div>
+
+    <button class="add-customer-btn" (click)="openAddCustomer()">
+      + Add Customer
+    </button>
+
+  </div>
+
+
+  <!-- SUMMARY -->
+  <div class="customer-cards">
+
+    <div class="customer-card">
+      <div>
+        <span>Total Customers</span>
+        <strong>{{ customers.length }}</strong>
+      </div>
+      <div class="customer-icon">♙</div>
+    </div>
+
+    <div class="customer-card">
+      <div>
+        <span>Active Customers</span>
+        <strong>{{ activeCustomers }}</strong>
+      </div>
+      <div class="customer-icon">✓</div>
+    </div>
+
+    <div class="customer-card">
+      <div>
+        <span>New This Month</span>
+        <strong>{{ newCustomers }}</strong>
+      </div>
+      <div class="customer-icon">↗</div>
+    </div>
+
+  </div>
+
+
+  <!-- SEARCH -->
+  <div class="customers-section">
+
+    <div class="customer-tools">
+
+      <div class="search-box">
+        <span>⌕</span>
+
+        <input
+          type="text"
+          placeholder="Search customers..."
+          [(ngModel)]="searchText"
+        >
+
+      </div>
+
+      <select [(ngModel)]="statusFilter">
+        <option value="All">All Customers</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="customer-table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>CUSTOMER</th>
+            <th>PHONE</th>
+            <th>EMAIL</th>
+            <th>JOINED</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let customer of filteredCustomers">
+
+            <td>
+              <div class="customer-name">
+                <div class="avatar">
+                  {{ customer.name.charAt(0).toUpperCase() }}
+                </div>
+
+                <div>
+                  <strong>{{ customer.name }}</strong>
+                  <span>{{ customer.id }}</span>
+                </div>
+              </div>
+            </td>
+
+            <td>{{ customer.phone }}</td>
+
+            <td>{{ customer.email }}</td>
+
+            <td>{{ customer.joined }}</td>
+
+            <td>
+              <span
+                class="status"
+                [class.active]="customer.status === 'Active'"
+                [class.inactive]="customer.status === 'Inactive'">
+                {{ customer.status }}
+              </span>
+            </td>
+
+            <td>
+              <div class="actions">
+
+                <button
+                  class="edit-btn"
+                  (click)="editCustomer(customer)">
+                  Edit
+                </button>
+
+                <button
+                  class="delete-btn"
+                  (click)="deleteCustomer(customer.id)">
+                  Delete
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+
+          <!-- EMPTY -->
+        <tr *ngIf="filteredCustomers.length === 0">
+
+            <td colspan="6" class="empty-state">
+              No customers found.
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- ADD / EDIT POPUP -->
+
+  <div
+    class="modal-overlay"
+    *ngIf="showModal"
+    (click)="closeModal()">
+
+    <div
+      class="customer-modal"
+      (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+
+        <div>
+          <h2>{{ editingCustomer ? 'Edit Customer' : 'Add Customer' }}</h2>
+          <p>
+            {{
+              editingCustomer
+                ? 'Update customer information.'
+                : 'Add a new customer to your business.'
+            }}
+          </p>
+        </div>
+
+        <button
+          class="close-btn"
+          (click)="closeModal()">
+          ×
+        </button>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label>Full Name</label>
+
+          <input
+            type="text"
+            [(ngModel)]="customerForm.name"
+            placeholder="Enter customer name">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Phone</label>
+
+         <input
+  type="text"
+  [(ngModel)]="customerForm.phone"
+  placeholder="98XXXXXXXX"
+  maxlength="10"
+  inputmode="numeric"
+  (input)="customerForm.phone = customerForm.phone.replace(/[^0-9]/g, '')">
+
+        </div>
+
+
+        <div class="form-group full">
+
+          <label>Email</label>
+
+          <input
+            type="email"
+            [(ngModel)]="customerForm.email"
+            placeholder="customer@example.com">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Status</label>
+
+          <select [(ngModel)]="customerForm.status">
+
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <div class="modal-footer">
+
+        <button
+          class="cancel-btn"
+          (click)="closeModal()">
+          Cancel
+        </button>
+
+        <button
+          class="save-btn"
+          (click)="saveCustomer()">
+
+          {{ editingCustomer ? 'Update Customer' : 'Save Customer' }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

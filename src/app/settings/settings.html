@@ -1,0 +1,775 @@
+<div class="settings-page">
+
+  <!-- HEADER -->
+  <div class="settings-header">
+
+    <div>
+      <h1>Settings</h1>
+      <p>Manage your business management system.</p>
+    </div>
+
+  </div>
+
+
+  <!-- SETTINGS LAYOUT -->
+  <div class="settings-layout">
+
+
+    <!-- SIDEBAR -->
+    <div class="settings-menu">
+
+      <button
+        [class.active]="activeSection === 'business'"
+        (click)="activeSection = 'business'">
+
+        <span>▣</span>
+        Business Profile
+
+      </button>
+
+
+      <button
+        [class.active]="activeSection === 'preferences'"
+        (click)="activeSection = 'preferences'">
+
+        <span>⚙</span>
+        Preferences
+
+      </button>
+
+
+      <button
+        [class.active]="activeSection === 'notifications'"
+        (click)="activeSection = 'notifications'">
+
+        <span>♢</span>
+        Notifications
+
+      </button>
+
+
+      <button
+        [class.active]="activeSection === 'security'"
+        (click)="activeSection = 'security'">
+
+        <span>🔒</span>
+        Security
+
+      </button>
+
+    </div>
+
+
+    <!-- CONTENT -->
+    <div class="settings-content">
+
+
+      <!-- BUSINESS -->
+      <div
+        *ngIf="activeSection === 'business'"
+        class="settings-panel">
+
+        <div class="panel-header">
+
+          <h2>Business Profile</h2>
+
+          <p>
+            Update your business information.
+          </p>
+
+        </div>
+
+
+        <div class="profile-logo">
+
+          <div class="logo-preview">
+
+            <img
+              *ngIf="businessLogo"
+              [src]="businessLogo"
+              alt="Business Logo">
+
+            <span *ngIf="!businessLogo">
+              M
+            </span>
+
+          </div>
+
+
+          <div class="logo-details">
+
+            <strong>Business Logo</strong>
+
+            <p>
+              Upload a PNG logo with transparent background for the best result.
+            </p>
+
+
+            <div class="logo-buttons">
+
+              <label class="upload-logo-btn">
+
+                Upload Logo
+
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  (change)="uploadLogo($event)"
+                  hidden>
+
+              </label>
+
+
+              <button
+                *ngIf="businessLogo"
+                class="remove-logo-btn"
+                (click)="removeLogo()">
+
+                Remove
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+          <div class="form-group">
+
+            <label>Business Name</label>
+
+            <input
+              type="text"
+              [(ngModel)]="settings.businessName">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Business Email</label>
+
+            <input
+              type="email"
+              [(ngModel)]="settings.email">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Phone Number</label>
+
+            <input
+              type="text"
+              [(ngModel)]="settings.phone">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Address</label>
+
+            <input
+              type="text"
+              [(ngModel)]="settings.address">
+
+          </div>
+
+
+          <div class="form-group full">
+
+            <label>Business Description</label>
+
+            <textarea
+              [(ngModel)]="settings.description">
+            </textarea>
+
+          </div>
+
+        </div>
+
+
+        <div class="panel-footer">
+
+          <button
+            class="save-btn"
+            (click)="saveSettings()">
+
+            Save Changes
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- PREFERENCES -->
+      <div
+        *ngIf="activeSection === 'preferences'"
+        class="settings-panel">
+
+        <div class="panel-header">
+
+          <h2>Preferences</h2>
+
+          <p>
+            Customize how your system works.
+          </p>
+
+        </div>
+
+
+        <div class="preference-row">
+
+          <div>
+
+            <strong>Currency</strong>
+
+            <p>
+              Select the currency used throughout the system.
+            </p>
+
+          </div>
+
+
+          <select
+            [(ngModel)]="settings.currency">
+
+            <option value="NPR">
+              NPR — Nepalese Rupee
+            </option>
+
+            <option value="USD">
+              USD — US Dollar
+            </option>
+
+            <option value="INR">
+              INR — Indian Rupee
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="preference-row">
+
+          <div>
+
+            <strong>Date Format</strong>
+
+            <p>
+              Choose how dates are displayed.
+            </p>
+
+          </div>
+
+
+          <select
+            [(ngModel)]="settings.dateFormat">
+
+            <option value="MMM DD, YYYY">
+              Nov 22, 2026
+            </option>
+
+            <option value="DD/MM/YYYY">
+              22/11/2026
+            </option>
+
+            <option value="YYYY-MM-DD">
+              2026-11-22
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="preference-row">
+
+          <div>
+
+            <strong>Low Stock Alert</strong>
+
+            <p>
+              Show products as low stock when quantity reaches this level.
+            </p>
+
+          </div>
+
+
+          <input
+            class="number-input"
+            type="number"
+            [(ngModel)]="settings.lowStockLimit">
+
+        </div>
+
+
+        <div class="panel-footer">
+
+          <button
+            class="save-btn"
+            (click)="saveSettings()">
+
+            Save Preferences
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- NOTIFICATIONS -->
+      <div
+        *ngIf="activeSection === 'notifications'"
+        class="settings-panel">
+
+        <div class="panel-header">
+
+          <h2>Notifications</h2>
+
+          <p>
+            Control system notifications.
+          </p>
+
+        </div>
+
+
+        <div class="toggle-row">
+
+          <div>
+
+            <strong>Low Stock Notifications</strong>
+
+            <p>
+              Notify when products reach low stock.
+            </p>
+
+          </div>
+
+
+          <label class="switch">
+
+            <input
+              type="checkbox"
+              [(ngModel)]="settings.lowStockNotifications">
+
+            <span></span>
+
+          </label>
+
+        </div>
+
+
+        <div class="toggle-row">
+
+          <div>
+
+            <strong>New Order Notifications</strong>
+
+            <p>
+              Notify when a new order is added.
+            </p>
+
+          </div>
+
+
+          <label class="switch">
+
+            <input
+              type="checkbox"
+              [(ngModel)]="settings.orderNotifications">
+
+            <span></span>
+
+          </label>
+
+        </div>
+
+
+        <div class="toggle-row">
+
+          <div>
+
+            <strong>Sales Notifications</strong>
+
+            <p>
+              Receive notifications for completed sales.
+            </p>
+
+          </div>
+
+
+          <label class="switch">
+
+            <input
+              type="checkbox"
+              [(ngModel)]="settings.salesNotifications">
+
+            <span></span>
+
+          </label>
+
+        </div>
+
+
+        <div class="panel-footer">
+
+          <button
+            class="save-btn"
+            (click)="saveSettings()">
+
+            Save Notifications
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- ========================================= -->
+      <!-- SECURITY -->
+      <!-- ========================================= -->
+
+      <div
+        *ngIf="activeSection === 'security'"
+        class="settings-panel security-panel">
+
+
+        <!-- SECURITY HEADER -->
+
+        <div class="panel-header security-header">
+
+          <div>
+
+            <div class="security-title-row">
+
+              <div class="security-main-icon">
+                🔐
+              </div>
+
+              <div>
+
+                <h2>Security Center</h2>
+
+                <p>
+                  Protect your business account, data and system access.
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- SECURITY STATUS -->
+
+        <div class="security-status-card">
+
+          <div class="status-icon">
+            ✓
+          </div>
+
+
+          <div class="status-content">
+
+            <div class="status-top">
+
+              <strong>Authentication Active</strong>
+
+              <span class="status-badge secure-badge">
+                ACTIVE
+              </span>
+
+            </div>
+
+            <p>
+              Your business system is protected by authenticated
+              login, JWT-based sessions and protected backend APIs.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- SECURITY OVERVIEW -->
+
+        <div class="security-section-title">
+
+          <span>Security Overview</span>
+
+        </div>
+
+
+        <div class="security-grid">
+
+
+          <!-- DATABASE -->
+
+          <div class="security-card">
+
+            <div class="security-card-icon">
+              🗄️
+            </div>
+
+            <div class="security-card-content">
+
+              <div class="security-card-title-row">
+
+                <strong>Database Storage</strong>
+
+                <span class="secure-badge">
+                  CONNECTED
+                </span>
+
+              </div>
+
+              <p>
+                Business records are managed through the backend
+                and stored in the MySQL database.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- BACKEND -->
+
+          <div class="security-card">
+
+            <div class="security-card-icon">
+              ⚡
+            </div>
+
+            <div class="security-card-content">
+
+              <div class="security-card-title-row">
+
+                <strong>Backend API</strong>
+
+                <span class="secure-badge">
+                  PROTECTED
+                </span>
+
+              </div>
+
+              <p>
+                The backend API requires authenticated access
+                before protected business data can be accessed.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- AUTHENTICATION -->
+
+          <div class="security-card">
+
+            <div class="security-card-icon">
+              👤
+            </div>
+
+            <div class="security-card-content">
+
+              <div class="security-card-title-row">
+
+                <strong>Account Authentication</strong>
+
+                <span class="secure-badge">
+                  ACTIVE
+                </span>
+
+              </div>
+
+              <p>
+                Owner login is protected using JWT authentication
+                and authenticated sessions.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- SESSION -->
+
+          <div class="security-card">
+
+            <div class="security-card-icon">
+              🛡️
+            </div>
+
+            <div class="security-card-content">
+
+              <div class="security-card-title-row">
+
+                <strong>Private Access</strong>
+
+                <span class="secure-badge">
+                  ENABLED
+                </span>
+
+              </div>
+
+              <p>
+                Dashboard and business modules are protected by
+                authenticated routes and backend authorization.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ACCESS CONTROL -->
+
+        <div class="security-section-title">
+
+          <span>Access Control</span>
+
+        </div>
+
+
+        <div class="access-control-card">
+
+          <div class="access-icon">
+            🔑
+          </div>
+
+          <div class="access-content">
+
+            <strong>Owner Authentication</strong>
+
+            <p>
+              Only authenticated users can access Dashboard, Products,
+              Customers, Orders, Inventory and Reports.
+            </p>
+
+            <div class="access-flow">
+
+              <span>Login</span>
+
+              <b>→</b>
+
+              <span>Authentication</span>
+
+              <b>→</b>
+
+              <span>Private Business</span>
+
+              <b>→</b>
+
+              <span>System Access</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- SECURITY WARNING -->
+
+        <div class="security-warning">
+
+          <div class="warning-icon">
+            ✓
+          </div>
+
+          <div>
+
+            <strong>Protected Business System</strong>
+
+            <p>
+              Authentication, protected routes and backend authorization
+              are currently enabled for the business management system.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- LOCAL PREFERENCES -->
+
+        <div class="security-section-title">
+
+          <span>Browser Preferences</span>
+
+        </div>
+
+
+        <div class="local-preferences-card">
+
+          <div>
+
+            <strong>Local Preferences</strong>
+
+            <p>
+              This browser may store interface preferences such as
+              business settings and logo information.
+            </p>
+
+          </div>
+
+
+          <button
+            class="secondary-security-btn"
+            (click)="clearLocalPreferences()">
+
+            Clear Local Preferences
+
+          </button>
+
+        </div>
+
+
+        <!-- SECURITY FOOTER -->
+
+        <div class="security-footer">
+
+          <div class="footer-security-icon">
+            ✓
+          </div>
+
+          <div>
+
+            <strong>Security Readiness</strong>
+
+            <p>
+              Backend database: Connected · Authentication: Active ·
+              Private access: Enabled
+            </p>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

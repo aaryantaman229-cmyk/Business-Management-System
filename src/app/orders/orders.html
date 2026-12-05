@@ -1,0 +1,576 @@
+
+<div class="orders-page">
+
+  <!-- ========================= -->
+  <!-- HEADER -->
+  <!-- ========================= -->
+
+  <div class="orders-header">
+
+    <div>
+
+      <h1>Orders</h1>
+
+      <p>
+        Manage and track your business orders.
+      </p>
+
+    </div>
+
+    <button
+      class="add-order-btn"
+      (click)="openAddOrder()">
+
+      + Add Order
+
+    </button>
+
+  </div>
+
+
+  <!-- ========================= -->
+  <!-- SUMMARY CARDS -->
+  <!-- ========================= -->
+
+  <div class="order-cards">
+
+    <div class="order-card">
+
+      <span>
+        Total Orders
+      </span>
+
+      <strong>
+        {{ orders.length }}
+      </strong>
+
+    </div>
+
+
+    <div class="order-card">
+
+      <span>
+        Completed
+      </span>
+
+      <strong>
+        {{ completedOrders }}
+      </strong>
+
+    </div>
+
+
+    <div class="order-card">
+
+      <span>
+        Pending
+      </span>
+
+      <strong>
+        {{ pendingOrders }}
+      </strong>
+
+    </div>
+
+
+    <div class="order-card">
+
+      <span>
+        Total Sales
+      </span>
+
+      <strong>
+        {{ getCurrencySymbol() }} {{ totalSales | number }}
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================= -->
+  <!-- ORDERS SECTION -->
+  <!-- ========================= -->
+
+  <div class="orders-section">
+
+    <div class="order-tools">
+
+      <!-- SEARCH -->
+
+      <div class="search-box">
+
+        <span>
+          ⌕
+        </span>
+
+        <input
+          type="text"
+          placeholder="Search orders..."
+          [(ngModel)]="searchTerm">
+
+      </div>
+
+
+      <!-- STATUS FILTER -->
+
+      <select
+        [(ngModel)]="statusFilter">
+
+        <option value="All">
+          All Orders
+        </option>
+
+        <option value="Completed">
+          Completed
+        </option>
+
+        <option value="Pending">
+          Pending
+        </option>
+
+        <option value="Cancelled">
+          Cancelled
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- TABLE -->
+    <!-- ========================= -->
+
+    <div class="order-table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              ORDER ID
+            </th>
+
+            <th>
+              CUSTOMER
+            </th>
+
+            <th>
+              PRODUCT
+            </th>
+
+            <th>
+              DATE
+            </th>
+
+            <th>
+              AMOUNT
+            </th>
+
+            <th>
+              STATUS
+            </th>
+
+            <th>
+              ACTIONS
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr
+            *ngFor="let order of filteredOrders">
+
+            <td>
+
+              <strong>
+                {{ order.id }}
+              </strong>
+
+            </td>
+
+
+            <td>
+              {{ order.customer }}
+            </td>
+
+
+            <td>
+              {{ order.product }}
+            </td>
+
+
+            <td>
+              {{ order.date }}
+            </td>
+
+
+            <td>
+
+              {{ getCurrencySymbol() }}
+
+              {{ (order.total ?? order.amount) | number }}
+
+            </td>
+
+
+            <td>
+
+              <span
+                class="status"
+                [class.completed]="
+                  order.status === 'Completed'
+                "
+                [class.pending]="
+                  order.status === 'Pending'
+                "
+                [class.cancelled]="
+                  order.status === 'Cancelled'
+                ">
+
+                {{ order.status }}
+
+              </span>
+
+            </td>
+
+
+            <td>
+
+              <div class="actions">
+
+                <button
+                  class="edit-btn"
+                  (click)="editOrder(order)">
+
+                  Edit
+
+                </button>
+
+
+                <button
+                  class="delete-btn"
+                  (click)="deleteOrder(order)">
+
+                  Delete
+
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+
+          <tr
+            *ngIf="filteredOrders.length === 0">
+
+            <td
+              colspan="7"
+              class="empty-state">
+
+              No orders found.
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================= -->
+  <!-- ADD / EDIT ORDER MODAL -->
+  <!-- ========================= -->
+
+  <div
+    class="modal-overlay"
+    *ngIf="showModal"
+    (click)="closeModal()">
+
+
+    <div
+      class="order-modal"
+      (click)="$event.stopPropagation()">
+
+
+      <!-- MODAL HEADER -->
+
+      <div class="modal-header">
+
+        <div>
+
+          <h2>
+
+            {{
+              editingOrder
+                ? 'Edit Order'
+                : 'Add Order'
+            }}
+
+          </h2>
+
+
+          <p>
+            Manage order information.
+          </p>
+
+        </div>
+
+
+        <button
+          class="close-btn"
+          (click)="closeModal()">
+
+          ×
+
+        </button>
+
+      </div>
+
+
+      <!-- ========================= -->
+      <!-- FORM -->
+      <!-- ========================= -->
+
+      <div class="form-grid">
+
+
+        <!-- CUSTOMER -->
+
+        <div class="form-group">
+
+          <label>
+            Customer
+          </label>
+
+
+          <input
+            type="text"
+            [(ngModel)]="orderForm.customer"
+            name="customer"
+            list="customerList"
+            placeholder="Type customer name">
+
+
+          <datalist
+            id="customerList">
+
+            <option
+              *ngFor="let customer of customers"
+              [value]="customer.name">
+
+            </option>
+
+          </datalist>
+
+        </div>
+
+
+        <!-- PHONE NUMBER -->
+
+        <div class="form-group">
+
+          <label>
+            Phone Number <span style="color: red;">*</span>
+          </label>
+
+
+          <input
+            type="tel"
+            [(ngModel)]="newCustomerPhone"
+            name="newCustomerPhone"
+            placeholder="Enter phone number"
+            required>
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+          <label>
+            Email <span style="color: #888;">(Optional)</span>
+          </label>
+
+
+          <input
+            type="email"
+            [(ngModel)]="newCustomerEmail"
+            name="newCustomerEmail"
+            placeholder="Enter email address">
+
+        </div>
+
+
+        <!-- PRODUCT -->
+
+        <div class="form-group">
+
+          <label>
+            Product
+          </label>
+
+
+          <input
+            type="text"
+            [(ngModel)]="orderForm.product"
+            (change)="onProductChange()"
+            name="product"
+            list="productList"
+            placeholder="Type product name">
+
+
+          <datalist
+            id="productList">
+
+            <option
+              *ngFor="let product of products"
+              [value]="product.name">
+
+            </option>
+
+          </datalist>
+
+        </div>
+
+
+        <!-- AMOUNT -->
+
+        <div class="form-group">
+
+          <label>
+            Amount ({{ getCurrencySymbol() }})
+          </label>
+
+
+          <input
+            type="number"
+            [(ngModel)]="orderForm.amount"
+            (ngModelChange)="calculateTotal()"
+            name="amount"
+            placeholder="Amount">
+
+        </div>
+
+
+        <!-- QUANTITY -->
+
+        <div class="form-group">
+
+          <label>
+            Quantity
+          </label>
+
+
+          <input
+            type="number"
+            [(ngModel)]="orderForm.quantity"
+            (ngModelChange)="calculateTotal()"
+            name="quantity"
+            min="1"
+            placeholder="Quantity">
+
+        </div>
+
+
+        <!-- TOTAL -->
+
+        <div class="form-group">
+
+          <label>
+            Total ({{ getCurrencySymbol() }})
+          </label>
+
+
+          <input
+            type="number"
+            [(ngModel)]="orderForm.total"
+            name="total"
+            readonly
+            placeholder="Total">
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="form-group">
+
+          <label>
+            Status
+          </label>
+
+
+          <select
+            [(ngModel)]="orderForm.status"
+            name="status">
+
+            <option value="Completed">
+              Completed
+            </option>
+
+            <option value="Pending">
+              Pending
+            </option>
+
+            <option value="Cancelled">
+              Cancelled
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <!-- ========================= -->
+      <!-- FOOTER -->
+      <!-- ========================= -->
+
+      <div class="modal-footer">
+
+
+        <button
+          class="cancel-btn"
+          (click)="closeModal()">
+
+          Cancel
+
+        </button>
+
+
+        <button
+          class="save-btn"
+          (click)="saveOrder()">
+
+          {{
+            editingOrder
+              ? 'Update Order'
+              : 'Save Order'
+          }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
